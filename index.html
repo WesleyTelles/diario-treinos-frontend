@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#e63946" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <title>Diário de Treinos 💪</title>
+</head>
+<body>
+
+  <div class="noise"></div>
+
+  <div class="container">
+
+    <header>
+      <div class="logo">💪</div>
+      <h1>Diário de Treinos</h1>
+      <p class="subtitle">Registre sua evolução física</p>
+    </header>
+
+    <!-- FORMULÁRIO -->
+    <section class="card form-card">
+      <h2 id="form-title">Novo Treino</h2>
+
+      <form id="entry-form">
+        <input type="hidden" id="entry-id" />
+
+        <div class="form-group">
+          <label for="title">Nome do Treino</label>
+          <input type="text" id="title" placeholder="Ex: Peito e Tríceps, Leg Day..." required />
+        </div>
+
+        <div class="form-group">
+          <label for="type">Tipo de Treino</label>
+          <select id="type" required>
+            <option value="">Selecione...</option>
+            <option value="Musculação">🏋️ Musculação</option>
+            <option value="Cardio">🏃 Cardio</option>
+            <option value="HIIT">⚡ HIIT</option>
+            <option value="Funcional">🤸 Funcional</option>
+            <option value="Crossfit">🔥 Crossfit</option>
+            <option value="Yoga">🧘 Yoga</option>
+            <option value="Natação">🏊 Natação</option>
+            <option value="Outro">🎯 Outro</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="duration">Duração (min)</label>
+            <input type="number" id="duration" placeholder="60" min="1" required />
+          </div>
+          <div class="form-group">
+            <label for="intensity">Intensidade</label>
+            <select id="intensity" required>
+              <option value="">Selecione...</option>
+              <option value="Leve">🟢 Leve</option>
+              <option value="Moderada">🟡 Moderada</option>
+              <option value="Intensa">🟠 Intensa</option>
+              <option value="Máxima">🔴 Máxima</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="exercises">Exercícios realizados</label>
+          <textarea id="exercises" rows="3" placeholder="Ex: Supino 4x12, Rosca direta 3x15..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="notes">Observações</label>
+          <textarea id="notes" rows="2" placeholder="Como foi o treino? Superou algum limite?"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="happenedAt">Data e Hora</label>
+          <input type="datetime-local" id="happenedAt" required />
+        </div>
+
+        <div class="btn-row">
+          <button type="submit" class="btn btn-primary">💾 Salvar Treino</button>
+          <button type="button" id="cancel-edit" class="btn btn-secondary hidden">✕ Cancelar</button>
+        </div>
+      </form>
+
+      <p id="message" class="message"></p>
+    </section>
+
+    <!-- LISTA DE TREINOS -->
+    <section class="card list-card">
+      <div class="list-header">
+        <h2>Meus Treinos</h2>
+        <button id="reload-btn" class="btn btn-outline">↺ Atualizar</button>
+      </div>
+      <div id="entries-list"></div>
+    </section>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
